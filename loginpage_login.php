@@ -6,9 +6,10 @@
         $given_u = $_POST['uname'];
         $given_p = $_POST['upass'];
 
-        $sql = "SELECT * FROM users WHERE Username = '$given_u' AND Password = '$given_p'";
-
-        $result = mysqli_query($conn, $sql);
+        $stmt = mysqli_prepare($conn, "SELECT * FROM users WHERE Username = ? AND Password = ?");
+        mysqli_stmt_bind_param($stmt, "ss", $given_u, $given_p);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
 
         $num = mysqli_num_rows($result);
 
